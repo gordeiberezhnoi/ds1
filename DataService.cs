@@ -19,6 +19,8 @@ namespace demo_berezhnoi
                 conn.Open();
                 using (var cmd = conn.CreateCommand())
                 {
+                    //вводный коммент
+
                     cmd.CommandText = @"
                         SELECT u.user_id, u.full_name, r.role_name
                         FROM users u
@@ -26,7 +28,6 @@ namespace demo_berezhnoi
                         WHERE u.login=@login AND u.password_plain=@password";
                     cmd.Parameters.AddWithValue("@login", login);
                     cmd.Parameters.AddWithValue("@password", password);
-
                     using (var rd = cmd.ExecuteReader())
                     {
                         if (!rd.Read()) return null;
